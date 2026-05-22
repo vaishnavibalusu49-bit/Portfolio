@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Visual Communication – Vaishnavi Balusu</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Barlow+Condensed:wght@200;300;600;700;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html, body {
+      font-family: 'Space Grotesk', sans-serif;
+      background: #b8a0cc;
+      color: white;
+      scroll-behavior: smooth;
+    }
+
+    .marquee-wrap {
+      overflow: hidden;
+      padding: 1.2rem 0 0.8rem;
+      border-bottom: 1px solid rgba(255,255,255,0.25);
+    }
+
+    .marquee-row {
+      overflow: hidden;
+      white-space: nowrap;
+      display: flex;
+    }
+
+    .marquee-inner {
+      display: inline-flex;
+      animation: scrollLeft 28s linear infinite;
+      flex-shrink: 0;
+    }
+
+    .marquee-inner.rev {
+      animation-direction: reverse;
+      animation-duration: 32s;
+    }
+
+    .marquee-text {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 300;
+      font-size: clamp(2.2rem, 4.5vw, 3.8rem);
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: white;
+      padding-right: 1.5rem;
+      display: inline-block;
+    }
+
+    @keyframes scrollLeft {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.4rem 2.8rem;
+    }
+
+    .nav a {
+      font-weight: 800;
+      font-size: 1.25rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      text-decoration: none;
+      color: white;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: opacity 0.2s;
+    }
+
+    .nav a:hover { opacity: 0.75; }
+    .nav .arrow { color: #e8e050; }
+
+    .content {
+      padding: 1.5rem 2.8rem 5rem;
+    }
+
+    .project {
+      margin-bottom: 3.5rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .project:last-child { border-bottom: none; }
+
+    .project-title {
+      font-weight: 800;
+      font-size: clamp(1.3rem, 2.2vw, 1.9rem);
+      color: white;
+      margin-bottom: 0.3rem;
+      line-height: 1.2;
+    }
+
+    .project-subtitle {
+      font-weight: 700;
+      font-style: italic;
+      font-size: clamp(0.95rem, 1.6vw, 1.35rem);
+      color: #aadd44;
+      margin-bottom: 1.5rem;
+    }
+
+    .images {
+      display: grid;
+      gap: 0.8rem;
+    }
+
+    .images.single { grid-template-columns: 1fr; }
+    .images.two    { grid-template-columns: 1fr 1fr; }
+
+    .images img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 3px;
+      object-fit: cover;
+    }
+
+    .bolt-corner {
+      position: fixed;
+      bottom: 1rem;
+      right: 1rem;
+      color: rgba(255,255,255,0.4);
+      font-size: 1rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Marquee -->
+  <div class="marquee-wrap">
+    <div class="marquee-row">
+      <div class="marquee-inner">
+        <span class="marquee-text">VISUAL COMMUNICATION ●● VISUAL COMMUNICATION ●● VISUAL COMMUNICATION ●● VISUAL COMMUNICATION ●● </span>
+        <span class="marquee-text">VISUAL COMMUNICATION ●● VISUAL COMMUNICATION ●● VISUAL COMMUNICATION ●● VISUAL COMMUNICATION ●● </span>
+      </div>
+    </div>
+    <div class="marquee-row" style="margin-top:0.3rem;">
+      <div class="marquee-inner rev">
+        <span class="marquee-text">VISUAL COMMUNICATION ●● VISUAL COMMUNICATION ●● VISUAL COMMUNICATION ●● VISUAL COMMUNICATION ●● </span>
+        <span class="marquee-text">VISUAL COMMUNICATION ●● VISUAL COMMUNICATION ●● VISUAL COMMUNICATION ●● VISUAL COMMUNICATION ●● </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Nav — last page, no NEXT -->
+  <nav class="nav">
+    <a href="index.html"><span class="arrow">←</span> HOME</a>
+  </nav>
+
+  <!-- Content -->
+  <main class="content">
+
+    <!-- HyperMesh Innovations -->
+    <div class="project">
+      <h2 class="project-title">HyperMesh Innovations</h2>
+      <p class="project-subtitle">Branding, Conceptualising and Design</p>
+      <div class="images single">
+        <img src="https://freight.cargo.site/t/original/i/277adeb14e919a22ce1c35d9e033bd669a22f69e67b3964a1959b7cb16d1d066/BrandingABtesPack-02.png" alt="HyperMesh Innovations Branding">
+      </div>
+    </div>
+
+    <!-- Legit Talent Agency -->
+    <div class="project">
+      <h2 class="project-title">Legit Talent Agency</h2>
+      <p class="project-subtitle">Branding and Concepts</p>
+      <div class="images single">
+        <img src="https://freight.cargo.site/t/original/i/5623676b9947a609c28d9c7687cf9e0d70dd6d6cdd39c1fb3e675d387f416878/Legit_LandingPage.png" alt="Legit Talent Agency">
+      </div>
+    </div>
+
+    <!-- Qorner -->
+    <div class="project">
+      <h2 class="project-title">Qorner – Product Marketing Assets</h2>
+      <p class="project-subtitle">Concepts and Storyboarding</p>
+      <div class="images two">
+        <img src="https://freight.cargo.site/t/original/i/70b254c9a75fbb72d3ef690b5eb44e8acdf8e22980021c7a716778271e61952a/IMG_7313.PNG" alt="Qorner 1">
+        <img src="https://freight.cargo.site/t/original/i/339ffc2f10e84e791ddbc22a2330c1c79e4d7229b70d872ae94e720ca417313f/IMG_7310.PNG" alt="Qorner 2">
+      </div>
+    </div>
+
+    <!-- Sort -->
+    <div class="project">
+      <h2 class="project-title">Sort – Product Marketing Assets, Social Media</h2>
+      <p class="project-subtitle">Concepts and Storyboarding</p>
+      <div class="images single">
+        <img src="https://freight.cargo.site/t/original/i/26aa97f5059740587be399ee2c08520c70103717dee193425e5608d9ed93435a/Screenshot-2023-02-11-at-2.36.38-AM.png" alt="Sort Social Media Assets">
+      </div>
+    </div>
+
+  </main>
+
+  <div class="bolt-corner">⚡</div>
+</body>
+</html>

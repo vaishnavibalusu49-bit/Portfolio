@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vaishnavi Balusu's Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Barlow+Condensed:wght@200;300;600;700;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html, body {
+      height: 100%;
+      overflow: hidden;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    body {
+      background:
+        radial-gradient(ellipse 68% 80% at 0% 46%, rgba(32, 18, 108, 0.98) 0%, transparent 56%),
+        radial-gradient(ellipse 52% 62% at 56% 1%, rgba(28, 76, 172, 0.90) 0%, transparent 50%),
+        radial-gradient(ellipse 44% 52% at 93% 20%, rgba(42, 148, 188, 0.88) 0%, transparent 42%),
+        radial-gradient(ellipse 54% 54% at 80% 84%, rgba(198, 88, 138, 0.85) 0%, transparent 48%),
+        radial-gradient(ellipse 40% 40% at 16% 98%, rgba(108, 46, 152, 0.82) 0%, transparent 42%),
+        radial-gradient(ellipse 62% 62% at 44% 52%, rgba(60, 78, 155, 0.58) 0%, transparent 58%),
+        #1a1870;
+    }
+
+    .page {
+      height: 100vh;
+      padding: 2.5rem 3rem;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .name {
+      font-weight: 800;
+      font-size: clamp(2.6rem, 6.5vw, 5.2rem);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      line-height: 1;
+      color: white;
+      flex-shrink: 0;
+    }
+
+    .name .cyan { color: #3de0ea; }
+
+    .social-links {
+      margin-top: 3rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .social-link {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      color: #ddbfdd;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .social-link:hover { color: white; }
+
+    .icon-box {
+      width: 2.8rem;
+      height: 2.8rem;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 1.2rem;
+      border: 2px solid #ddbfdd;
+      color: #ddbfdd;
+      font-weight: 900;
+    }
+
+    .icon-box.linkedin {
+      background: #0077b5;
+      border-color: #0077b5;
+      color: white;
+      font-size: 0.95rem;
+      letter-spacing: 0;
+    }
+
+    .icon-box.instagram {
+      font-size: 1.4rem;
+      font-weight: 400;
+    }
+
+    .projects-section {
+      position: absolute;
+      right: 3rem;
+      bottom: 3rem;
+      text-align: right;
+    }
+
+    .projects-title {
+      font-weight: 800;
+      font-size: clamp(2rem, 4.5vw, 3.6rem);
+      text-transform: uppercase;
+      color: #3de0ea;
+      letter-spacing: 0.05em;
+      margin-bottom: 1.3rem;
+      line-height: 1;
+    }
+
+    .project-link {
+      display: block;
+      color: rgba(255,255,255,0.88);
+      text-decoration: none;
+      font-weight: 400;
+      font-size: clamp(0.78rem, 1.15vw, 0.98rem);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 0.55rem;
+      transition: color 0.2s;
+    }
+
+    .project-link:hover { color: #3de0ea; }
+
+    .bolt-corner {
+      position: fixed;
+      bottom: 1rem;
+      right: 1rem;
+      color: rgba(255,255,255,0.4);
+      font-size: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="name">VAISHNAVI <span class="cyan">BALUSU</span></div>
+
+    <div class="social-links">
+      <a href="https://www.linkedin.com/in/vaishnavi-balusu-25283915a" target="_blank" class="social-link">
+        <div class="icon-box linkedin">in</div>
+        LINKEDIN
+      </a>
+      <a href="https://tr.ee/BAW0OzabEI" target="_blank" class="social-link">
+        <div class="icon-box">⚡</div>
+        CONTACT INFO
+      </a>
+      <a href="https://www.instagram.com/vaishnavibalusu/" target="_blank" class="social-link">
+        <div class="icon-box instagram">◎</div>
+        INSTAGRAM
+      </a>
+    </div>
+
+    <div class="projects-section">
+      <div class="projects-title">PROJECTS</div>
+      <a href="event-design.html" class="project-link">EVENT MANAGEMENT AND DESIGN LEAD</a>
+      <a href="art-direction.html" class="project-link">ART DIRECTION</a>
+      <a href="visual-communication.html" class="project-link">VISUAL COMMUNICATION</a>
+    </div>
+  </div>
+
+  <div class="bolt-corner">⚡</div>
+</body>
+</html>
