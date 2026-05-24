@@ -1,0 +1,838 @@
+import os
+
+CDN = "https://freight.cargo.site/t/original/i/"
+OUT = os.path.dirname(os.path.abspath(__file__)) + "/"
+
+# ── helpers ──────────────────────────────────────────────────────────────────
+
+def imgs_html(imgs):
+    return "\n    ".join(
+        f'<img src="{CDN}{h}" loading="lazy" alt="">' for h in imgs
+    )
+
+def marquee_html(label):
+    seg = f'{label} ●● ' * 8
+    full = seg + seg
+    return f"""<div class="marquee-wrap">
+  <div class="marquee-row"><div class="marquee-inner"><span class="marquee-text">{full}</span></div></div>
+  <div class="marquee-row"><div class="marquee-inner rev"><span class="marquee-text">{full}</span></div></div>
+</div>"""
+
+def page_html(title, subtitle, body, imgs, bg, accent, mlabel, back, nxt):
+    body_html = "".join(f"<p>{p}</p>" for p in body) if body else ""
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title} – Vaishnavi Balusu</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700;800&family=Barlow+Condensed:wght@200;300&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{{margin:0;padding:0;box-sizing:border-box}}
+html,body{{font-family:'Space Grotesk',sans-serif;background:{bg};color:#fff;scroll-behavior:smooth}}
+.marquee-wrap{{overflow:hidden;padding:1.2rem 0 .8rem;border-bottom:1px solid rgba(255,255,255,.25)}}
+.marquee-row{{overflow:hidden;white-space:nowrap;display:flex}}
+.marquee-inner{{display:inline-flex;animation:scrollLeft 22s linear infinite;flex-shrink:0}}
+.marquee-inner.rev{{animation-direction:reverse;animation-duration:26s}}
+.marquee-text{{font-family:'Barlow Condensed',sans-serif;font-weight:300;font-size:clamp(2.2rem,4.5vw,3.8rem);text-transform:uppercase;letter-spacing:.18em;color:#fff;padding-right:1.5rem;display:inline-block}}
+@keyframes scrollLeft{{0%{{transform:translateX(0)}}100%{{transform:translateX(-50%)}}}}
+nav{{display:flex;justify-content:space-between;align-items:center;padding:1.4rem 2.8rem}}
+nav a{{font-weight:800;font-size:1.2rem;text-transform:uppercase;letter-spacing:.1em;text-decoration:none;color:#fff;display:flex;align-items:center;gap:.5rem;transition:opacity .2s}}
+nav a:hover{{opacity:.75}}
+.arrow{{color:#e8e050}}
+.content{{padding:1.5rem 2.8rem 5rem}}
+h1{{font-weight:800;font-size:clamp(1.6rem,3vw,2.4rem);margin-bottom:.3rem}}
+.subtitle{{font-weight:700;font-style:italic;font-size:clamp(1rem,1.8vw,1.4rem);color:{accent};margin-bottom:1.8rem}}
+.body-text{{margin-bottom:2rem;max-width:800px}}
+.body-text p{{margin-bottom:.8rem;font-size:1rem;line-height:1.65;opacity:.92}}
+.images{{columns:2 400px;column-gap:.8rem;margin-top:1.5rem}}
+.images img{{width:100%;margin-bottom:.8rem;border-radius:3px;break-inside:avoid;display:block}}
+</style>
+</head>
+<body>
+{marquee_html(mlabel)}
+<nav>
+  <a href="{back}"><span class="arrow">←</span> BACK</a>
+  <a href="{nxt}">NEXT <span class="arrow">→</span></a>
+</nav>
+<div class="content">
+  <h1>{title}</h1>
+  <div class="subtitle">{subtitle}</div>
+  {'<div class="body-text">' + body_html + '</div>' if body else ''}
+  <div class="images">
+    {imgs_html(imgs)}
+  </div>
+</div>
+</body>
+</html>"""
+
+# ── page data ─────────────────────────────────────────────────────────────────
+
+PAGES = [
+
+# ═══════════════════════  EVENT DESIGN  ═══════════════════════
+
+dict(
+  file="e-echoes-19.html",
+  title="Echoes of Earth &#8217;19",
+  subtitle="Digital Communication Design &amp; Production Design",
+  body=[
+    "Echoes of Earth continues to be India&#8217;s greenest music festival. Nestled among lush greenery, the festival presents a stellar line-up featuring over 40 International and Indian musicians performing on four uniquely designed stages, celebrating one Earth.",
+    "Managed a team of 50+ artists, designers, and copywriters for the planning and execution of digital and offline content. Youngest Art Director of India&#8217;s first sustainable festival.",
+    "Client servicing for NatGeo, Earth Day Network, U-Solar, and other sustainability partners.",
+    "Awarded Festival of the year by EEMA Awards – Art Culture &amp; Lifestyle 2019, amongst 6 other awards including a silver for Design Construct.",
+  ],
+  imgs=[
+    "baa2aea2c45cc6baed9cb306c4c9f03d5cc1822b2ae69fcfd9a28c0e5dd6cf37/EOE-2019-BASE-CREATIVE-WARM-HUE-FINAL.jpg",
+    "a12e3fb0fe535f4c9f94b3e7dd1e350b8f77a8d46e9662fc05347f2d57bf44d3/EOE-2018-384.jpg",
+    "136e243dcca14a79a51912c2e3d212568456fef507790401f167505253fd184e/Mohit_EOE2018-69.jpg",
+    "1db122ac0cac98ffe11494d0e6d956a912383c2585294e9617abee7f4e6f2f26/Mohit_EOE2018-21.jpg",
+    "93cd8c951daa0e89f1967a62ff3d8a7dce8c489f69295bea94dcd43cf802b2cc/EOE-2018-7.jpg",
+    "6c5cd89d7293136165151db42353f03d5b21a0b75ef6d6b6d7c0bc076332518f/art--cult--lifestyle.jpg",
+    "c775427a71029be1aa345bc1f22938692486942956a686036aef4591a4f86cb3/earthday-infographic_01.jpg",
+    "ab939c94fd7770ed607a51af7f9175855c5d4e494554f28a7346a5e9a80e5396/Mohit_EOE2018-107.jpg",
+    "3e8d1c92776d3c0cde11b56ff23da65fb44117551f1cb3c69aa1deddac4e5588/304A4928.jpg",
+    "9be9b4a9475515b5a79c721b76b6636d81ed4d74fdfd4cbc0708619d1a0c2c9e/-AMiHvEg.jpeg",
+    "577761cb56cade7280560e7ad631ee15b5fe63c75321f99f4e6fefe00ef2725b/B2pan_Media-5501.jpg",
+    "33d57d7c3e12867330ef8a339c8462ffcf2d755b338d61c24837e54e8ae9cb41/EOE19-Rohith-Sarcar-268.jpg",
+    "352522df46052e7df8f19071b51c27d4c530695c0643f56b9e6c3284307c499e/Photo-by-Fleck-Media_NM_1899.jpg",
+    "f1c174b5b501364da5ff0850c694129b0c5c52e96172e781ba2be06035e5f2cc/Photo-by-Fleck-Media_NM_1912.jpg",
+    "449f237c273c169ec113e791a42357f54089de1422fd73738fbea9e1bd2dfe66/_W4sANcg.jpeg",
+    "142d51b6cda7793a256db46e74ed384540c7def5ad5dc8a3ff327591fa9bf6ff/B2pan_Media-5358-2.jpg",
+    "007dcc62451f342d04eaf73a172269f6b33b27c0b7e58740bac74912e16017cd/EOE19-Rohith-Sarcar-35.jpg",
+    "cfea1e6462bdf3d3b8591a2d01be2df467b654d42f73acfbaae3aed5342c0c14/IMG_20190701_124959-1.jpg",
+    "5089bd4c040ba27e5ff02c7b4322273f72b4798265c21d1ea3235a1d9bf5bfa6/IMG_20190805_142413.jpg",
+    "f146e304b28dc3777df86582f9589d3204e2929dc57e68b2fd5118b9ef1fb50a/jityyr-.jpeg",
+    "4f79423f37883845da3b89d693ac8ba840b48a1de35fa870ace5d88d0be0ecb8/EOE19-Rohith-Sarcar-42.jpg",
+    "0d996f71a28aaa0b43848b32e4c7ff96a01e09f4623ae0733f2c9cd70f0ca420/EOE19-Rohith-Sarcar-172.jpg",
+    "dbe1b1bb707bd3c045100a26d1528a0724e6c0c9a5870eefba6b5a7837eda5ed/Acid-x-viken.jpeg",
+    "1097fbe21e29cb4e895deef13d6fd3ac29bd867937abce4bf3983b0431c88a2c/Call-For-Artists.png",
+    "be42b56546d621d3eebf041847e8d4f654f6acee36646f21704d2a1caa715dcc/EOE19-Rohith-Sarcar-Day2_-128.jpg",
+    "ef2f564b5e3f7bfa5d632b31a36d228175587351b53a38a5a7fe4e3e22cb59c3/Viken-2.jpeg",
+    "d8c92f325a782e7cc70cd0eec964c8b8305a05110e3fc6bb01a8880a451e2df4/Echoes2019_1207_153457_4663_AviratSundra.jpg",
+    "1d6603bc2cb0d6a6498966f174390ab0f21de12f5648680171a7a3dd387424a6/B2pan_Media-5387.jpg",
+    "d14509b235be3ea0e8e238233ec83f45f1d71ad1c39a3a8795bbbcde5f11fa74/B2pan_Media-5393.jpg",
+    "54f4db2bfa75200fa5c9798eb938e44b1c9eb7ad229ebb3d7e95ac11b9b5217f/mathe.jpg",
+    "755f3434de8bc4aafb3b1cafccf43f4e2b6bb7e449cb4736821deb7565147ffb/matam312.jpg",
+    "edd855f86597ff9a87324fd2742a6d0d409ffd38e147db8f570edbb4398afddc/304A5989.jpg",
+    "f58d372535e01fe92777574925183fcbb63fca52449d0b3d091afcf00d17519e/WhatsApp-Image-2019-08-30-at-7.00.05-PM.jpeg",
+    "e508fb21140dce6e385e2ef9c804629b970b2614e3106506ee9ee95209ce7e67/WhatsApp-Image-2019-08-30-at-7.00.05-PM1.jpeg",
+    "4bf3a6357134efcdc60046b393300164f41fb84cf417e50be91df466ca427353/WhatsApp-Image-2019-08-30-at-7.00.05-PM2.jpeg",
+    "1f5a5fec488d3a597a85e3af4830cf11d6b6c75f4696cbce544be020f4b99c13/WhatsApp-Image-2019-09-04-at-10.57.25-AM.jpeg",
+    "b5297cd3134069d14fd634724e3956ad340b8fb8a67723e949d44b6a7df19ea4/EOE2019_Nat_Geo_Artist_AD_184x264mm_Reference.jpg",
+    "d43d8c15289e3c1c91831fd073247d7f1e52e78924a5fa4022ed451232ba6591/PostEvent_EOE2018-copy.png",
+    "b45a1a1b1c82d706a6f3dea70553cdfdf7d5250a5e321bcd5c06571e5e1b5faa/WhatsApp-Image-2019-09-10-at-12.51.30-PM.jpeg",
+    "cc7e9dfae43cc1a5c3d2215e49b00320aa9bc9b46398d7d0c008496897c98125/Mathame.jpg",
+  ],
+  bg="#c8b4c8", accent="#7878ee", mlabel="EVENT DESIGN",
+  back="event-design.html", nxt="e-flipkart-awards.html",
+),
+
+dict(
+  file="e-flipkart-awards.html",
+  title="Flipkart Awards",
+  subtitle="Set Design and Execution",
+  body=[],
+  imgs=[
+    "75cf7303db489ab40843e19d3795d84aecabbc8472481789af3304820c4e76f0/Screenshot-2023-02-01-at-3.36.58-AM.png",
+    "6134d207b6076f663fafe8dc894dffe40ecddb0d7994c0cc6bca4a3991d2cf32/Flipkart_AA_2019_Photo_Mosaic_Reference.jpg",
+    "4458e73baabc123e86fe75ccb08788042f6b239154f47de5e17f9c71ce42be67/Screenshot-2023-02-01-at-3.37.10-AM.png",
+    "0af2e5b2b2cb583b99a6db40070e660d11d848b9bfabb3e76098a3ab7e67f382/Screenshot-2023-02-01-at-3.37.22-AM.png",
+    "67e103f7de2712c4d878ecb0f9d95bedc775734f74d2ee0cae712ce6719c4142/IMG_7383.jpg",
+    "0edfce1d57562933652ef411ad75b21c6eb03f630c8ea97b7fc21938b242e865/IMG_7385.jpg",
+    "8c2e1b71e95e091af99f5350cfdd496936e64e1ff80dc4d188d99ec732c91cad/IMG_3156.jpg",
+  ],
+  bg="#c8b4c8", accent="#7878ee", mlabel="EVENT DESIGN",
+  back="event-design.html", nxt="e-hipster-virtual-launch.html",
+),
+
+dict(
+  file="e-hipster-virtual-launch.html",
+  title="Hipster Vibe Fest",
+  subtitle="Brand Launch for West India Region",
+  body=[],
+  imgs=[
+    "c6be22cfae2fa1f91aa0523d9ac8bb0d2af8788d9789ab692a9da005bd39aa13/HighresScreenshot00018.jpg",
+    "9c5c05303777d1d02a2efd31a0639f3ff6efefd9b078eafe4832338b0058c8e9/Screenshot-2023-02-02-at-9.17.30-PM.png",
+    "f36be3ba1ff87fdbe416a554920d06e88023998d6cf990d4cb513fa47c9eb808/Screenshot-2023-02-02-at-9.13.57-PM.png",
+    "da01d1ecfe0fba3e892e17c20b84ed559077da2085b5d15751441800cb164e21/Screenshot-2023-02-02-at-9.24.06-PM.png",
+    "f205992b24fb98ee85ea6439552f300b7872f0c71ae40724311ee53f5a943990/Screenshot-2023-02-02-at-9.07.31-PM.png",
+    "0e8bfab8034eb94f263ee325166a05e22b744949a371bf18cc5296babc281845/Screen-Shot-2021-07-16-at-3.15.41-PM.png",
+    "d0a2c9fffcbf49c9be3378297c4664980dea00374a32e9d2c81914b6816a87f8/Screenshot-2023-02-02-at-9.05.43-PM.png",
+    "45363e0ba59a15ea42d164a3434dbed186d9ad263517534c59d066907405754d/Screenshot-2023-02-02-at-9.07.02-PM.png",
+    "980fb79668fcc8e9f57845a019ab8aa7ecc395d0ec0bd3aacd0a48ff2587bd11/Screenshot-2023-02-02-at-9.12.58-PM.png",
+    "edd1376dbe726d1026eece9f2a97620c2dfc0540d99d3254cf226143b8c06bd0/Screenshot-2023-02-02-at-9.07.59-PM.png",
+    "208c003142c10f45e76c9f0c128d1930290c193f085f65b5882ddb93f31a3243/FB0158B0-1393-44F3-BF5D-06EB397B9254.jpeg",
+    "c2ca9c32054850a7add409be8af205e88963c9b589f82f5c0c6e581d579409da/08F93865-ADBF-4046-9624-C4E10CA3A1D8.jpeg",
+    "e610b1db30e0eabbb828242006b730dab5221cb8611344b6a3165bfcc38e0167/DA8AED40-0395-4389-B98F-F57C1C22FE5B.jpeg",
+    "1cd7a355de84af7afec05679cbaf44e10ca0dc3706d087993b0ba15f428c132d/FE4B25C8-DAEF-46C0-94DB-20670FF48577.jpeg",
+    "f0ec6de1e6c6337a6630f205d4398c80e94e2cac77154639cb85a8f0a31de269/410EE20D-E527-4B2D-A86D-202EA45F33EA.jpeg",
+    "e72fc15466648e9e79eb6c2a5eec3883b4c51eb1642b24cda346371fa1b283aa/Screenshot-2023-02-02-at-9.23.28-PM.png",
+    "0a21e9e5b2eea7a10c6edb523692b5d0ef854199b6882b6fbc7d7e42e1353af9/Screenshot-2023-02-02-at-9.27.16-PM.png",
+    "2310a44c7332e3309e5dfb96d4b74aff1c88343b05f847c6e3b5b512abe2974b/Screenshot-2023-02-02-at-9.15.25-PM.png",
+    "8a66aac8e685937f784f5277516c99d7fc5c419bd9c981509c7da1b0433b4cf1/Screenshot-2023-02-02-at-9.14.49-PM.png",
+    "a7166eca753638f0a7620d74e28985562569c1623fddb415e1a5889963f8e5a9/Entry_Installation.jpg",
+    "a4c06fde6b8cd5fb862633da8423458d385c4156a2e5beab3d674836924ebf51/Let-s-get-hip_Installation.jpg",
+    "8a83a62e506373c082946c62bf2708f207e2f324f70d765dbc30f8973233108e/5F53266B-0AB0-4593-B7F5-819386D38E5B.jpeg",
+    "8a6f9fa10bc21d8ed83f138cc4e206cebd750de89010ffcbdca9c71c639e6867/Screenshot-2023-02-02-at-9.06.38-PM.png",
+    "063abc26099345b9576c0cf3fe304bd21141bed4427963d01daf4e73b8fa22e0/HighresScreenshot00011.jpg",
+    "dc09cd6c0834df562cfe876cd95c42569c4533c383c4f1f62f7e8cd321718676/Screenshot-2023-02-02-at-9.10.52-PM.png",
+  ],
+  bg="#c8b4c8", accent="#7878ee", mlabel="EVENT DESIGN",
+  back="event-design.html", nxt="e-tech-m-5g.html",
+),
+
+dict(
+  file="e-tech-m-5g.html",
+  title="Tech Mahindra 5G Conference",
+  subtitle="Virtual Global Meet – Design and Show Running",
+  body=[],
+  imgs=[
+    "e9d5ba1e927d62e42a2026c86137c08d12d1c2b8e16a56eb0ea40eaf52c1bc75/HighresScreenshot00009.png",
+    "3f36cebdaa2b4116066b1cc02145f2d72ddb0fcb44adb3c5ca1b9ece8e534ddf/Desk.jpg",
+    "090e41a6da67157f7a59406bcd38d563b6b4ba35ff19d06dae3ed5eb905ce943/Screenshot-2023-02-02-at-9.55.29-PM.png",
+    "cb5e495ae580da5b9f82ef25d4efd46414bcce93e876ac4f66d3af86b8e429ae/1_Connected_Zone__1_.jpeg",
+    "6398f86d6656b7ea27786093761f010955776c9c9717ceda9968c89c396e9b5c/1_1_Main_Lobby__1_.jpeg",
+    "75aee7534ac4a133b4600e7ccfd4dab8ace3dc7ce7cd40b960168f4058cf06ab/1_Partner_Booth_Birdview_01.jpeg",
+    "a4e14414583f445a1e71f11bb934e0402c80468022706c2e5a99bec91cb42840/19_TMD_Healthcare.jpeg",
+    "d4ec0679f28b0b6ef9ffe31eaa87788abc2cefbe46903c77f6b107d0aa9523d9/Lobby_Feedback.jpeg",
+    "db4d2125746be661a3cb5ef163cbeffa8c9c23cda996e0255f082db1c41add72/1_ECC_01.jpeg",
+    "6fe836cd35c85e199926afa18c14efcc507530168912965d4277b5ab635cbabf/3_TM_Demos_Birdview.jpeg",
+    "8c9e4fde49988bf4e506c636f14aca6609bdffcb7c13edd4a1a792a55d817c00/ECC_Info_Desk_01.jpg",
+    "dc0ccaf948944f10b9cef1a3248a7401f5f36c5e25cf093fa0dddbfd44c471f2/ECC_01.jpg",
+    "4504d1944d0e82747a70b9a57773659c46ed445b499615c408fdf77963b6cc7e/Log_5G_EEC_02.jpg",
+    "4aea85524a29f6101cc93c5ad9ab02d8b0e8860179734b4441d61610762cf944/1_1_5G_Arena__1_.jpeg",
+    "40dc358cf9379da07ee4608c93103e00b0f5599bf5604a48fb3f8d24ca64090c/HighresScreenshot00000.png",
+    "c2a6e8d7b285dc9f6025827920992d59ce26e0e7f840e7acc8086c1d595c238b/HighresScreenshot00003.png",
+    "2c6c53d53eb161545f794d884f7071208e0f530d446056f2000481860aa03d84/Screen-Shot-2020-11-26-at-4.44.11-PM.png",
+  ],
+  bg="#c8b4c8", accent="#7878ee", mlabel="EVENT DESIGN",
+  back="event-design.html", nxt="e-rcb.html",
+),
+
+dict(
+  file="e-rcb.html",
+  title="Royal Challengers Bangalore",
+  subtitle="Internal Event – Show Design and Running",
+  body=[],
+  imgs=[
+    "1a02e640c17a60308be5fd75404e379bb44009b7facff58bc8f138287ebd831b/vlcsnap-2020-11-09-13h52m47s881.png",
+    "084cb44dd260aaa9d4a5be57aabd324f15a1fedb58d031023b90e826c48621cc/vlcsnap-2020-11-13-11h14m52s588.png",
+    "6999426b378e9e7e2ebafb7f2f23db3b51d18bfc460e943e4a270fa276b42cb2/vlcsnap-2020-11-09-13h51m31s126.png",
+    "146cf392f1bc12f7308064de5310c2d585038884a9b910639706159fe70a94e1/Screen-Shot-2020-12-21-at-4.29.55-PM.png",
+    "acc59a0755230696c2ebe630b0a8e97da1685fdaecfe42fc3bee19c21baabb33/Screen-Shot-2020-12-21-at-4.31.53-PM.png",
+    "fe7d96cba7078cc6336874293c81557c3f9c435b8112cd207e0a4581d49350c2/vlcsnap-2020-11-07-15h08m36s733.png",
+    "fd1172da9f08b308de45c118caeb03b68b7c829ee957f09b453f3940b6d44b5e/Screen-Shot-2020-12-21-at-4.38.46-PM.png",
+    "d03c9706a57fcea55f0d07f6edbede875627356a51ef579cf417164c67db6ad4/vlcsnap-2020-11-09-13h35m28s512.png",
+    "27e92b09b1f35b2b30acd244b8da62cef7f40c66e145bb4f61028528c1c945b7/vlcsnap-2020-11-09-13h33m47s344.png",
+    "cc2b564e4441b33176594a526fa7cc44098375ba9cbee4ad78547162c65a3a2a/vlcsnap-2020-11-09-09h20m47s751.png",
+    "40572f1b26360e664f70a4a7e56b2ffc90fbb73333eeb6437b99b0cad630af5a/vlcsnap-2020-11-07-14h34m59s150.png",
+    "dc59b2c01674f4c9d69bb8fa3504db5378f051489017888c3119f0a6aa1fbd63/vlcsnap-2020-11-07-15h01m39s906.png",
+    "f0e1f897354ab32fb6a4a787bff8b07830c642d7aea101d605372e75cc3ea19a/vlcsnap-2020-11-09-10h19m43s865.png",
+    "f43957887dafa66dcc6645646280081d18b17d6de9372e47b6764254a724a2fe/vlcsnap-2020-11-07-15h06m25s256.png",
+    "45436331d9618157806fc2a8224acb9520c7eb8e845182a4cf3b363dd613969e/vlcsnap-2020-11-07-13h53m38s867.png",
+  ],
+  bg="#c8b4c8", accent="#7878ee", mlabel="EVENT DESIGN",
+  back="event-design.html", nxt="e-ptc.html",
+),
+
+dict(
+  file="e-ptc.html",
+  title="PTC Virtual Conference 2021",
+  subtitle="Design and Show Running – Global Event",
+  body=[],
+  imgs=[
+    "24479d2f3c3d526ab815e41f0e7b0c7a058138799931acb4e66d82b2beca0f1f/Healthcare_03.png",
+    "cb435e14a959e37d6ec223b71057fe38cc4f36e04b5ac8490c062e6d009e9b36/Lobby.png",
+    "6f6e8c75cdf243fa22e72ae60c7354360e6ff8739952f4da667b27866d289a29/PLM_VirtualConferencePromo_Bnrs_2_1920x1080.jpg",
+    "62197298079797e624796a33d8ee57de80e8df2772dd6ac1b94982b9fec31a6c/Manufacturing_3.png",
+    "45d66170d1ad6dc31cd0b99278bbff7fc5f3d4013688cfad3ed2da8f19e479d2/Log_Multilingual_Sample_02.jpg",
+    "57491842204ed282fda3f7dbca5aa781ec541cbe9c3646b385b4ca138e244393/7_PLM_Lounge_English.png",
+    "30c0770585c66d0c563d4e039b0a2d47ca925997d2869f3d8309b594b4352a7b/2_Lobby_-_English.png",
+    "e911cc77290c9b462733e93ed5a951f96de1cec75617f008073620746d7d2b81/23_Feedback_-_English.png",
+    "50443d5bab99bff07ca1393bb15ef79e366a92034a43367426174d7c52fa99c0/Screen-Shot-2021-06-14-at-3.43.35-PM.png",
+    "741ea4575ad54a94fd1545d76a08ee4faf764efab6ad4841d024e5cb98214e27/Screen-Shot-2021-06-14-at-4.01.52-PM.png",
+    "d6bb959fc5c8d90bbbc554a43e2dfaabdb9a87ea6ae166238df9706b689469b7/Screen-Shot-2021-06-09-at-10.20.26-PM.png",
+    "1f590afa82bf6e5b8efab61afbf6bd22b9d3ac47fb25cd6546a3ffc859c632a7/Screen-Shot-2021-06-14-at-3.25.04-PM.png",
+    "6a0cd6f0aac32d396622663843a8cf0df879c1507621cb946e648d17d1144264/Screen-Shot-2021-06-09-at-7.19.55-PM.png",
+    "d0cf0a9d980f1ff4821b82e4047a424e542a8852c95b9fff358e50f1adc2bf1b/PTC_Healthcare_Inside.png",
+    "3976d888ae1c78d6bee805442da341375d89d88527561bbed003d30155548220/WhatsApp-Image-2021-05-01-at-5.40.38-PM.jpeg",
+    "5a29863ebad423cbd35fb83c1a46760d910d1bf83e3adcfeeebaa7288100f3fc/WhatsApp-Image-2021-04-30-at-2.55.07-PM.jpeg",
+    "cce17709cfc57a2a146b2431c419b1babb82c04ca68e29a3ae273cef5530b849/WhatsApp-Image-2021-05-01-at-2.24.47-PM.jpeg",
+    "910bb468928299b3a210d1e84449dd5f8ccfb0c786e3d8ec4e7f779db8ec1242/WhatsApp-Image-2021-05-03-at-4.52.00-PM-1.jpeg",
+    "1f80b1851bd82b2498479e19c0c48d91a6b88a62c4f09d007dc504ce27ff3bee/Ask_the_Experts_1.png",
+    "1ea4b4aa23f509fb0472729521b1863cb30458ecd442995ad31c3300c7b917f4/Building_01.png",
+  ],
+  bg="#c8b4c8", accent="#7878ee", mlabel="EVENT DESIGN",
+  back="event-design.html", nxt="vm-rcb-screenings.html",
+),
+
+# ── Visual Merchandising (under Event Design) ──
+
+dict(
+  file="vm-rcb-screenings.html",
+  title="RCB Event Screenings",
+  subtitle="Merchandise Design and Event Planning",
+  body=[],
+  imgs=[
+    "564a67acec4678cd0c69d8c71ba0dc91cbf01cbae793cd4f36cd717cb62cd30f/Screenshot-2023-02-09-at-2.33.19-AM.png",
+    "a3b2caa2a71800eb8826424ab75043a4f31521c0d0e701e2775964400789095d/Screenshot-2023-02-09-at-2.33.02-AM.png",
+    "0557eca3c56d2da32f297ef83188d8f8d207d1ba334f8adeb3d2b0a5aeee0538/Screenshot-2023-02-09-at-2.33.40-AM.png",
+    "7b33ad6710bee81812dc5dce6f64c9078fb851ee33bda554ec3470e1ace5b50d/Screenshot-2023-02-09-at-2.34.00-AM.png",
+    "6a1b7d7ca8776e84642168f4dc42b6f6a534c44e131122d6cd21897ec4f13385/Screenshot-2023-02-09-at-2.34.42-AM.png",
+    "e29fb7f67a167b174c5b179844403c9d0ff35b7760f85282dec82d78c7f73e40/Screenshot-2023-02-09-at-2.35.00-AM.png",
+    "65b24373ebf7c580b0cf2257007714b99cc4da80b1e79d503908cac9d25dab75/Screenshot-2023-02-09-at-2.33.50-AM.png",
+    "5aee5b202458d7dbc6e92daf931cf2a21e4f132fe5d1338e286b905371ac321c/Screenshot-2023-02-09-at-2.35.14-AM.png",
+    "d0f63c9ae3e94ec47eaa4fa40848e372e400b7bd637cd9b39a8ab2264570a7bd/Screenshot-2023-02-09-at-2.34.14-AM.png",
+    "5df914feaacf43e0f20e55d775ec23e42c4e624c0d22c9bd5a47a6b8c9fd7df7/Screenshot-2023-02-09-at-2.34.29-AM.png",
+    "4f6c02d3a93e8b6c07d71759081bfa38bf7611892255faff74fc512e525b796e/Screenshot-2023-02-09-at-2.35.42-AM.png",
+    "c152e14af979f5bbde6ff6f5dd9dbe08927d22a29d6d073d817098cc0c05ae9d/Screenshot-2023-02-09-at-2.35.31-AM.png",
+  ],
+  bg="#c8b4c8", accent="#7878ee", mlabel="EVENT DESIGN",
+  back="event-design.html", nxt="vm-diageo-west-india.html",
+),
+
+dict(
+  file="vm-diageo-west-india.html",
+  title="Diageo West India Rebranding",
+  subtitle="BII Scotches · Belvedere · ICW Goa · J&amp;B · Johnnie Walker",
+  body=[],
+  imgs=[
+    "4bd3b2a495dd1b6b8bb09537b9c0766507dd43a4c0965de8b6b8a66d2420dd31/WhatsApp-Image-2021-08-11-at-1.28.03-PM-1.jpeg",
+    "24335c40a01f8685ad5d8f360a391a824c928288cbeeea01942f1583ff6937e3/Hipster--Wallbay-GIF-2.gif",
+    "1bf11f91a2b94c9f04f59db6ae21c3ade72e416e7e5bcffce89cbdd93748e84c/GoaVM_2021_JWBL_Wallbay_Sample_01.jpg",
+    "52115965b1866680dcd3b27cc0116594425d36bd7e7043887a9d74048b6924dc/B-W_Signage_02.jpg",
+    "98fa5065ce2a06121c701081bb0dfc8bb29b24742116bb32b65d4585e753a27a/GoaVM_2021_JW_RL.gif",
+    "08978a46e8e5b418413064a95a590cc30f329ea3206c0c99e80a46d748c550db/Outlet_Mockup_02.jpg",
+    "e98f91a5958d663c292633a92c3e7e8b8d3ec89e9b892c9d9b8799ee765f01db/JOHNNIE-WALER-Maple-leaf---View-01-B.jpg",
+    "dce0274a76c49e36d7c09747f0b0f9edf8ecb3413991646e1297bea13f795710/WhatsApp-Image-2021-08-05-at-4.36.39-PM-2.jpeg",
+    "375acf91f67276d30860e033f3b0d752a5903cb44f1eb64f4dc28a1829c1f4dc/B-W_Shelf_Unit_02.jpg",
+    "cf4018089e4f5db926b4dec1c5b91de009ce3e32f950b83100744c15ba4abaaa/Vat69_Shelf_Unit_04.jpg",
+    "a5ee94c597ac7acc388fe66523f65f389356d252d5ead2784223afd351225a43/B-W_Signage_01.jpg",
+    "51a18eb0e36d8399996b9bebbf8131dd86bf431c1d248aa4df5731a4e8e0d6b1/GoaVM_Vat_2021_Wallbay_Dynamic_Sample_02_DR.gif",
+    "15ac2d0ef98b8a911d54890d677c91aced17230ff25567c7a0bbfc5578ca6c39/JW-Signage.gif",
+    "eb270740fc0b78e292da4fbba287aae8786ded8f419c241a14ad60e44d364860/WhatsApp-Image-2021-08-05-at-4.36.38-PM-1.jpeg",
+    "bacf9461cb696e51400219d2138ee4af278247bcc2d868f8abee3781a189ffc5/WhatsApp-Image-2021-08-06-at-6.13.19-PM.jpeg",
+    "23ddba1053e66c6026d968f4e68d48ece20a8ab298d20b62ed04987d6a179b3b/WhatsApp-Image-2021-08-05-at-4.36.40-PM-1.jpeg",
+    "bcc7ea70dc868bbbcd4c5758eb4de249a9d576a811932f156b581b289cf752a0/WhatsApp-Image-2021-06-11-at-8.29.23-PM-1.jpeg",
+    "9a7a7387aab669667dbca46d313b0f43064f54ffffe99e509188c5424e9d6e93/GoaVM_2021_JW_RL_Signage_01.gif",
+    "734282bb289c568a3a2c6209429433eeed566b78db15ea5d10e0527391ab7161/GoaVM_2021_JW_RL.jpg",
+    "4e67028ed57dfb33f5e4fe0a88b023fa87cce8cdf92f39cc4f4ccce277e60fa4/GoaVM_2021_BW_Wallbay_Sample_03.jpg",
+    "6b16a2b9d0339859b482681b31914900a49407fa48e5aecf9e10fac640be0537/WhatsApp-Image-2021-06-14-at-1.13.31-PM-1.jpeg",
+    "e3ad131ce01a05bde7d340c07aa6ceb4ab7f73970ba054ba61c3501507e462af/WhatsApp-Image-2021-06-14-at-1.13.31-PM-2.jpeg",
+    "9f05dbafe4f27b0418b42c2d0b677c6b440f70aa1507e3a17452706723ff06c6/WhatsApp-Image-2021-06-14-at-1.13.31-PM.jpeg",
+    "02e758164ee6e0abbd879c47b222f01e05e6619aa743f8285792d4e3ab0b33c6/WhatsApp-Image-2021-06-15-at-7.44.11-PM.jpeg",
+    "6f6b6870b8cbe667e59a9ea74ea6be4ba3c65105622f721757d3cf7110179894/WhatsApp-Image-2021-06-15-at-7.44.10-PM.jpeg",
+    "2386c895b0c8e13d55dd6f3fd1cbfac3de18bc9cbfdd87fffb70f205bed2ff17/GoaVM_2021_JWBL_Wallbay_Dynamic_Sample_02.gif",
+    "cd3ac9db990e72a0c672607bb98d24981ece9c3f4150888754b94048c9552df9/WhatsApp-Image-2021-08-10-at-9.24.27-PM.jpeg",
+    "39c50ec7f73659ef55d6841e647f7132f2ffeb6d856e4b1579e79f064e28177f/GORDONS-STORAGE--GIF.gif",
+    "2f536227709315568b070c10e24ffb8bcb40edb133bd50c82816f1b8cb188e99/Gordons-Road-Side-Branding-A.jpg",
+    "8c017ca24e0cc85b05b4cb7a6d7ee6681d2db5f273d11ccae19f964edc16f967/Hop-City.gif",
+    "b8b655ca6fb8bb3985f952199987a17c36166ecc736625c5a4bf1e752b32d0ca/GoaVM_2021_Vat69_Wallbay_Sample_02.jpg",
+    "5e80c52f241d2163fd9228552f87dd130021b0e6bed9c6a673e63591fa9e5df6/GORDONS-STORAGE-B.jpg",
+    "5c597df86d88164290e94404898d352cda424349afc56e460f32cb4666d035ca/Gordon-s_Shelf_Unit_02.jpg",
+    "642e576bf520f1f73791edc9548ce488318c184edd9798d6f8ae31c5b5ddb87b/GoaVM_Vat69_2021_SIS_Dynamic_Sample_02.gif",
+    "eb4f1c64ac0e3bfb273802a332590835f7436d662cfa0bccb1e535a138b085e4/Swordfish-Sites-10.gif",
+    "463e36d260ce84140822fe9438a5217f0228ff26278ad52b2295eca5eadb0e08/PHOTO-2021-07-26-13-35-06.jpg",
+    "01d36c1bcdb99cf73f01042c2efcd9dee56b7da5877d6343c8803e4cfd34fe7c/WhatsApp-Image-2021-08-02-at-11.00.15-AM-2.jpeg",
+    "22f0673942dd5f5e7854bd62fcb6f23297517c1c44a2ddd55906e6ff0336f510/Belvedere---Belvedere-box-01.jpg",
+    "343a7a15b9b390a2a653a3fdd080595d09399d9d67c2176dd928c652d1102b43/Belvedere---Belvedere-box-02.jpg",
+    "cfc233e3073aba71df44961b4b2e01a681afec86d964df92e91a1bb6265fde74/IMG_7277.PNG",
+    "b2485fb0ba290b60ac823548cbd6fc16426d34ddf0959729600c2c96003e5d78/IMG_7268.jpg",
+    "0018ccef419f439d3a6ed4afa56ee9c5be1de2cb4ddf15590eb2fd9b9eb66648/IMG_7266.jpg",
+    "eca2a210998fe7b2637835dc21aff8b8eb20729f9f02c93f08c2818043f0272e/IMG_7269.jpg",
+    "89699af9a3a47d607f59d3c47a7e0ac0c8785e1778f9fa65e7eebe75d1f1edf7/Screenshot-2023-02-09-at-2.59.13-AM.png",
+    "d4a01fb6c5364f4a33dbda3d18180183eac667c6e97acfd46e0d7f5af9efc2d3/Screenshot-2023-02-09-at-2.59.39-AM.png",
+    "b194aa80d8af0349170d0e08907fa5e43da5afc5794dbb81e1f1b643ff1096b0/Screenshot-2023-02-09-at-2.59.08-AM.png",
+    "9c620de0f8770ab030988ec55e8bfbdc84892c5b7bc093a5fc7c0019b701dbab/Screenshot-2023-02-09-at-2.59.27-AM.png",
+    "b5e7d0b3b21bd2829fb09bfee5dbd419535527967acc6ed034715e2e42311b31/IMG_7263.jpg",
+    "c92fc99f2716116c9cedc41ff6f136055af983972b385fd1090c33c6ce208782/ICW_2021_Cup_Sleeves_Baileys_01.jpg",
+    "57f8d04635a681cd58b8aa35f8a0dedd17639e20d8525a293b5a197532ae8e76/IMG_7267.jpg",
+    "581fc05d2c9b69a4ffe5db85ef44babc10d8c29629e9f7e745a47365ee7df33e/IMG_7260.jpg",
+    "989b8e21c5078a85f87486eb985a10028873e1b57404b21bdcda92350d94481d/IMG_7261.jpg",
+    "7fc5266a3d4fc376e49f24c270e1fae81d76c3d717b2e947b16716bf4ec69e7d/IMG_7264.jpg",
+    "7a18c509cd97930bfec108c1ee51109b3952eb48f4c501b0851f4956aa240870/IMG_7265.jpg",
+    "d1af2dc979e9606e556536541fa0c31de1a591efb5af0d8f7fa166ae8cb53ab4/ICW_2021_Cup_Sleeves_Gordons_01.jpg",
+    "fc96e9d2127bae156720a59e0d38eae7d9380ac7fb9d6a871936fbcca124da69/B.-J-B---Tanq---Front.jpg",
+    "fd9c4a2edebc19f777ce0855690f4630d8087885e0409b1217626f09017558a9/C.-JW---Front.jpg",
+    "3d6b7831982e106323de9bcd4c3077cc20e31252eb252f9489ae30a838eaf086/C.-JW---View.jpg",
+    "8194ae673570fb3714d4fd5d98ec4769a4332164d70b0729f046d004c3e1be19/D.-Gordons---Ketel1---Front.jpg",
+    "02f7df9eb35ccb48164d944c6f18dfb930d5a24d35285aef372c778e7ba4d239/ICW_2021_Goa_Tanqueray_Menu_18X24_Reference.jpg",
+    "a13e7117add93c5d1868eb1668ef97c552f4598b8de28a326d6ee8106c92f9bd/4AB31B12-8C90-4C54-9D78-41A861336BDF.jpeg",
+    "d20d8b56904d47b035f56a3ceba95822abf5513008a8ac08ce63c9e751784a8d/Screenshot-2023-02-09-at-2.47.35-AM.png",
+    "508ab1b653dabf7108c3dde4987a413a2c16c7c34b278955e810d69cc7a3b441/Screenshot-2023-02-09-at-2.49.10-AM.png",
+    "8fc51442d118a8970bdd26131b53fd509aa7a3842b7cc0e9cc1262266ced37d5/Screenshot-2023-02-09-at-2.48.59-AM.png",
+    "fc544b277ef7e514886117197645b2fbe59fc95a6e1ee0eee7e9e1e85c01e785/Screenshot-2023-02-09-at-2.48.31-AM.png",
+    "3cf119a2861ca3e13eeb65fc29e2fb871408fd68d9f1299b5a0dc5bdbb553568/Screenshot-2023-02-09-at-2.47.24-AM.png",
+    "f81f1fda595661b32d238ab74de114760cf21eb4f885912a9afedf28d6cbb756/Screenshot-2023-02-09-at-2.48.51-AM.png",
+    "ba5f086578e8fdc37fe7a2c46c33183315bcc664c50e63820f42caa5b2a5aa74/Screenshot-2023-02-09-at-2.47.56-AM.png",
+    "8343f4619d79752b9c07f683920b2ec01710553a860b6902af5ab6614fba63fc/Screenshot-2023-02-09-at-2.48.08-AM.png",
+    "70d73467c465f9a1a0e17d296a0621d78c868770853568b4f4aa854cec73f140/Screenshot-2023-02-09-at-2.49.21-AM.png",
+    "6071fa2facf7682876edb62967fbe1832f267de94bf5fdd6356759465470d398/Screenshot-2023-02-09-at-2.49.33-AM.png",
+    "93c63ab3c1cad88ef312870038189392a87859025d0f6270f86b8c31be19e267/D.-Gordons---Ketel1---View.jpg",
+    "64910d4f48fdde89876dae5b32a575a197da8adc902a364527af928444df2897/Screenshot-2023-02-09-at-2.49.46-AM.png",
+    "d72d1df63dfc17746fb558910de3c6b21b8550afeba1b7a2bef3981fc8fe2992/B.-J-B---Tanq---View-1.jpg",
+    "d9b079adcfa838db6187946d74e16201789818d1b6ba1783a2716cf430c7ec47/ICW_2021_Cup_Sleeves_Tanqueray_01.jpg",
+    "cb9999faf6a103cec028d540fecb323bade6e3f90e4aa96a3ee0833e2061431e/ICW_2021_Cup_Sleeves_J-B_02.jpg",
+    "0ea9a020f8638fbb976d9305bad5291fa5612d6faf78b371d4fc765beea93e5a/J-B_Box_Design_Sample_01.jpg",
+    "40b52613299020ba823f190e3d9e70a00db423af66ff7bb833166ca03b6552be/J-B_Box_Design_Sample_05.jpg",
+    "ab4f9ddc72d34fce2628ec7702c9cde21a4abc74792f2ec826d541d4d6cc5816/JWRL_FT2_2021_Limited_Edition_Pkg_Final_New_Reference.jpg",
+    "d00e16983120505203110802f954a597660a8ebf570fed8b40e7aff44e1ba1b6/JW_Box_Design_02.jpg",
+    "1393bf25c2a531284ab6b814f0a9741cd28bae6775762168673ffb0b6235b52b/JW_Box_Design_03.jpg",
+    "c7da596218e4f7d20dbe2e7f5a27d7951d3b395a424a0add85b5aec988873671/Screen-Shot-2020-10-19-at-2.49.05-PM.png",
+    "4c34ba6d437bac440375e84459ecd270abb6855193a24f01dda0198a150208f6/Screen-Shot-2020-10-19-at-2.50.36-PM.png",
+    "cf3300d84cc83d638422b50690c2dfd7c733557f7f5e725d379a77556ea1fc73/Sonnets_PKG_Sample_34.jpg",
+    "a8f1889173f0dc0d9db815a350d03d83abac9512abbf954085503a8eb233ba4c/Screen-Shot-2020-10-19-at-2.49.21-PM.png",
+    "29e39fd1cccdf8cdb5d2cf861b243e952cb41d1cbffa095e144f184c41708341/Sonnets_PKG_Sample_36.jpg",
+    "768e986037d65564d8fa5fe52b95a1490db5b96ba26f2aab60782a32bdf8c15a/Sonnets_PKG_Sample_35.jpg",
+    "72ddf802cb4fd5c4aef97fa9952fc489d055bddead779929ce240292766a2f44/Screen-Shot-2020-10-19-at-2.49.50-PM.png",
+    "ceac560a22961734349bc70e8ef416f8564b4a779765d422f3d1cb3f8d8a8375/Screen-Shot-2020-10-19-at-2.50.49-PM.png",
+    "10b16841ddd3f2e4ceb985156b1300ac960c6496ad76491b5ded5770e4e102b0/Screen-Shot-2020-10-19-at-2.50.42-PM.png",
+    "e325203fac17d97f30276f8a296ccdbc59643dcfaef035c031a3a54063614910/Sonnets_PKG_Sample_32.jpg",
+    "636308d98ea51f9b3645eabef48d696259aeefe10c73f8902da7d571fb0566b2/Sonnets_PKG_Sample_33.jpg",
+    "41935c72decb374ada80a765daccc41a77b2a8d4d804dbc2979050d344e386ac/Screen-Shot-2020-10-19-at-2.49.57-PM.png",
+    "1efa57ebcf68fc12d54af9a5831bf7a9a90869b66607ddc06b45a03ca6ade2cd/Screen-Shot-2020-10-19-at-2.50.21-PM.png",
+    "c4c3e7a563fe8b7646317519d16a00a4e6520a1d7dd5198c67252519982fd15a/Screen-Shot-2020-10-19-at-2.50.05-PM.png",
+    "dbb6f5a61953f73619e46eb4883853209ca4e358cb3955430d900ac571c33658/Screen-Shot-2020-10-19-at-2.50.29-PM.png",
+    "56b3a86e97c8ede050ce6e241106525c04f09b600f6e10f6f9c3936d0736f8d7/Sonnets_PKG_Sample_25.jpg",
+    "3e465c8fde9de6d9d1b44a8265f8ea7e3134f15dd894d850e1f8e65ccd4af4ee/Screen-Shot-2020-10-19-at-2.50.13-PM.png",
+  ],
+  bg="#c8b4c8", accent="#7878ee", mlabel="EVENT DESIGN",
+  back="event-design.html", nxt="vm-influencer-kits.html",
+),
+
+dict(
+  file="vm-influencer-kits.html",
+  title="Influencer Kits – Experiential Marketing",
+  subtitle="Belvedere · J&amp;B · Johnnie Walker",
+  body=[],
+  imgs=[
+    "22f0673942dd5f5e7854bd62fcb6f23297517c1c44a2ddd55906e6ff0336f510/Belvedere---Belvedere-box-01.jpg",
+    "343a7a15b9b390a2a653a3fdd080595d09399d9d67c2176dd928c652d1102b43/Belvedere---Belvedere-box-02.jpg",
+    "cfc233e3073aba71df44961b4b2e01a681afec86d964df92e91a1bb6265fde74/IMG_7277.PNG",
+    "0ea9a020f8638fbb976d9305bad5291fa5612d6faf78b371d4fc765beea93e5a/J-B_Box_Design_Sample_01.jpg",
+    "40b52613299020ba823f190e3d9e70a00db423af66ff7bb833166ca03b6552be/J-B_Box_Design_Sample_05.jpg",
+    "ab4f9ddc72d34fce2628ec7702c9cde21a4abc74792f2ec826d541d4d6cc5816/JWRL_FT2_2021_Limited_Edition_Pkg_Final_New_Reference.jpg",
+    "d00e16983120505203110802f954a597660a8ebf570fed8b40e7aff44e1ba1b6/JW_Box_Design_02.jpg",
+    "1393bf25c2a531284ab6b814f0a9741cd28bae6775762168673ffb0b6235b52b/JW_Box_Design_03.jpg",
+  ],
+  bg="#c8b4c8", accent="#7878ee", mlabel="EVENT DESIGN",
+  back="event-design.html", nxt="vm-icw-goa.html",
+),
+
+dict(
+  file="vm-icw-goa.html",
+  title="Diageo India – ICW Goa",
+  subtitle="Bar Design and Event Execution",
+  body=[],
+  imgs=[
+    "a13e7117add93c5d1868eb1668ef97c552f4598b8de28a326d6ee8106c92f9bd/4AB31B12-8C90-4C54-9D78-41A861336BDF.jpeg",
+    "b2485fb0ba290b60ac823548cbd6fc16426d34ddf0959729600c2c96003e5d78/IMG_7268.jpg",
+    "0018ccef419f439d3a6ed4afa56ee9c5be1de2cb4ddf15590eb2fd9b9eb66648/IMG_7266.jpg",
+    "eca2a210998fe7b2637835dc21aff8b8eb20729f9f02c93f08c2818043f0272e/IMG_7269.jpg",
+    "89699af9a3a47d607f59d3c47a7e0ac0c8785e1778f9fa65e7eebe75d1f1edf7/Screenshot-2023-02-09-at-2.59.13-AM.png",
+    "d4a01fb6c5364f4a33dbda3d18180183eac667c6e97acfd46e0d7f5af9efc2d3/Screenshot-2023-02-09-at-2.59.39-AM.png",
+    "b194aa80d8af0349170d0e08907fa5e43da5afc5794dbb81e1f1b643ff1096b0/Screenshot-2023-02-09-at-2.59.08-AM.png",
+    "9c620de0f8770ab030988ec55e8bfbdc84892c5b7bc093a5fc7c0019b701dbab/Screenshot-2023-02-09-at-2.59.27-AM.png",
+    "b5e7d0b3b21bd2829fb09bfee5dbd419535527967acc6ed034715e2e42311b31/IMG_7263.jpg",
+    "c92fc99f2716116c9cedc41ff6f136055af983972b385fd1090c33c6ce208782/ICW_2021_Cup_Sleeves_Baileys_01.jpg",
+    "57f8d04635a681cd58b8aa35f8a0dedd17639e20d8525a293b5a197532ae8e76/IMG_7267.jpg",
+    "581fc05d2c9b69a4ffe5db85ef44babc10d8c29629e9f7e745a47365ee7df33e/IMG_7260.jpg",
+    "989b8e21c5078a85f87486eb985a10028873e1b57404b21bdcda92350d94481d/IMG_7261.jpg",
+    "7fc5266a3d4fc376e49f24c270e1fae81d76c3d717b2e947b16716bf4ec69e7d/IMG_7264.jpg",
+    "7a18c509cd97930bfec108c1ee51109b3952eb48f4c501b0851f4956aa240870/IMG_7265.jpg",
+    "d1af2dc979e9606e556536541fa0c31de1a591efb5af0d8f7fa166ae8cb53ab4/ICW_2021_Cup_Sleeves_Gordons_01.jpg",
+    "fc96e9d2127bae156720a59e0d38eae7d9380ac7fb9d6a871936fbcca124da69/B.-J-B---Tanq---Front.jpg",
+    "fd9c4a2edebc19f777ce0855690f4630d8087885e0409b1217626f09017558a9/C.-JW---Front.jpg",
+    "3d6b7831982e106323de9bcd4c3077cc20e31252eb252f9489ae30a838eaf086/C.-JW---View.jpg",
+    "8194ae673570fb3714d4fd5d98ec4769a4332164d70b0729f046d004c3e1be19/D.-Gordons---Ketel1---Front.jpg",
+    "02f7df9eb35ccb48164d944c6f18dfb930d5a24d35285aef372c778e7ba4d239/ICW_2021_Goa_Tanqueray_Menu_18X24_Reference.jpg",
+    "d20d8b56904d47b035f56a3ceba95822abf5513008a8ac08ce63c9e751784a8d/Screenshot-2023-02-09-at-2.47.35-AM.png",
+    "508ab1b653dabf7108c3dde4987a413a2c16c7c34b278955e810d69cc7a3b441/Screenshot-2023-02-09-at-2.49.10-AM.png",
+    "8fc51442d118a8970bdd26131b53fd509aa7a3842b7cc0e9cc1262266ced37d5/Screenshot-2023-02-09-at-2.48.59-AM.png",
+    "fc544b277ef7e514886117197645b2fbe59fc95a6e1ee0eee7e9e1e85c01e785/Screenshot-2023-02-09-at-2.48.31-AM.png",
+    "3cf119a2861ca3e13eeb65fc29e2fb871408fd68d9f1299b5a0dc5bdbb553568/Screenshot-2023-02-09-at-2.47.24-AM.png",
+    "f81f1fda595661b32d238ab74de114760cf21eb4f885912a9afedf28d6cbb756/Screenshot-2023-02-09-at-2.48.51-AM.png",
+    "ba5f086578e8fdc37fe7a2c46c33183315bcc664c50e63820f42caa5b2a5aa74/Screenshot-2023-02-09-at-2.47.56-AM.png",
+    "8343f4619d79752b9c07f683920b2ec01710553a860b6902af5ab6614fba63fc/Screenshot-2023-02-09-at-2.48.08-AM.png",
+    "70d73467c465f9a1a0e17d296a0621d78c868770853568b4f4aa854cec73f140/Screenshot-2023-02-09-at-2.49.21-AM.png",
+    "6071fa2facf7682876edb62967fbe1832f267de94bf5fdd6356759465470d398/Screenshot-2023-02-09-at-2.49.33-AM.png",
+    "93c63ab3c1cad88ef312870038189392a87859025d0f6270f86b8c31be19e267/D.-Gordons---Ketel1---View.jpg",
+    "64910d4f48fdde89876dae5b32a575a197da8adc902a364527af928444df2897/Screenshot-2023-02-09-at-2.49.46-AM.png",
+    "d72d1df63dfc17746fb558910de3c6b21b8550afeba1b7a2bef3981fc8fe2992/B.-J-B---Tanq---View-1.jpg",
+    "d9b079adcfa838db6187946d74e16201789818d1b6ba1783a2716cf430c7ec47/ICW_2021_Cup_Sleeves_Tanqueray_01.jpg",
+    "cb9999faf6a103cec028d540fecb323bade6e3f90e4aa96a3ee0833e2061431e/ICW_2021_Cup_Sleeves_J-B_02.jpg",
+  ],
+  bg="#c8b4c8", accent="#7878ee", mlabel="EVENT DESIGN",
+  back="event-design.html", nxt="vm-sonnets.html",
+),
+
+dict(
+  file="vm-sonnets.html",
+  title="TATA Sonnets",
+  subtitle="Branding and Packaging",
+  body=[],
+  imgs=[
+    "e325203fac17d97f30276f8a296ccdbc59643dcfaef035c031a3a54063614910/Sonnets_PKG_Sample_32.jpg",
+    "c7da596218e4f7d20dbe2e7f5a27d7951d3b395a424a0add85b5aec988873671/Screen-Shot-2020-10-19-at-2.49.05-PM.png",
+    "4c34ba6d437bac440375e84459ecd270abb6855193a24f01dda0198a150208f6/Screen-Shot-2020-10-19-at-2.50.36-PM.png",
+    "cf3300d84cc83d638422b50690c2dfd7c733557f7f5e725d379a77556ea1fc73/Sonnets_PKG_Sample_34.jpg",
+    "a8f1889173f0dc0d9db815a350d03d83abac9512abbf954085503a8eb233ba4c/Screen-Shot-2020-10-19-at-2.49.21-PM.png",
+    "29e39fd1cccdf8cdb5d2cf861b243e952cb41d1cbffa095e144f184c41708341/Sonnets_PKG_Sample_36.jpg",
+    "768e986037d65564d8fa5fe52b95a1490db5b96ba26f2aab60782a32bdf8c15a/Sonnets_PKG_Sample_35.jpg",
+    "72ddf802cb4fd5c4aef97fa9952fc489d055bddead779929ce240292766a2f44/Screen-Shot-2020-10-19-at-2.49.50-PM.png",
+    "ceac560a22961734349bc70e8ef416f8564b4a779765d422f3d1cb3f8d8a8375/Screen-Shot-2020-10-19-at-2.50.49-PM.png",
+    "10b16841ddd3f2e4ceb985156b1300ac960c6496ad76491b5ded5770e4e102b0/Screen-Shot-2020-10-19-at-2.50.42-PM.png",
+    "636308d98ea51f9b3645eabef48d696259aeefe10c73f8902da7d571fb0566b2/Sonnets_PKG_Sample_33.jpg",
+    "41935c72decb374ada80a765daccc41a77b2a8d4d804dbc2979050d344e386ac/Screen-Shot-2020-10-19-at-2.49.57-PM.png",
+    "1efa57ebcf68fc12d54af9a5831bf7a9a90869b66607ddc06b45a03ca6ade2cd/Screen-Shot-2020-10-19-at-2.50.21-PM.png",
+    "c4c3e7a563fe8b7646317519d16a00a4e6520a1d7dd5198c67252519982fd15a/Screen-Shot-2020-10-19-at-2.50.05-PM.png",
+    "dbb6f5a61953f73619e46eb4883853209ca4e358cb3955430d900ac571c33658/Screen-Shot-2020-10-19-at-2.50.29-PM.png",
+    "56b3a86e97c8ede050ce6e241106525c04f09b600f6e10f6f9c3936d0736f8d7/Sonnets_PKG_Sample_25.jpg",
+    "3e465c8fde9de6d9d1b44a8265f8ea7e3134f15dd894d850e1f8e65ccd4af4ee/Screen-Shot-2020-10-19-at-2.50.13-PM.png",
+  ],
+  bg="#c8b4c8", accent="#7878ee", mlabel="EVENT DESIGN",
+  back="event-design.html", nxt="event-design.html",
+),
+
+# ═══════════════════════  ART DIRECTION  ═══════════════════════
+
+dict(
+  file="ad-rapido.html",
+  title="Rapido",
+  subtitle="Storyboarding · Creative Direction · Project Management · Acting",
+  body=[],
+  imgs=[
+    "c3286f3c2ffd1167978b7189735c4374d6590bf76f960e0d8c87cb8139fe473e/Screenshot-2023-02-11-at-2.18.04-AM.png",
+    "dbf55a30010717cc5b3e0c9fbd0d560b7fa287fe9a462365ed0c8066c0901027/Screenshot-2023-02-11-at-2.17.39-AM.png",
+    "74a19195d380c4b1f06df1597b231232fc1dcbaa32a52af485bdf14aef17434b/Screenshot-2023-02-11-at-2.20.58-AM.png",
+    "431cf322b9df8aef046bf364a6469397e839b1c0643cece5db989c7a5a405768/Screenshot-2023-02-11-at-2.14.26-AM.png",
+    "093e979ead605c7c871ace00ea9d34710f1cc852e0f0af9d0fd0cacfd081e42a/Screenshot-2023-02-11-at-2.18.38-AM.png",
+    "9070363128bb72e02351a4e5d4d41a85e87ba5f04b134f7e3dce5ccd966cf87a/Screenshot-2023-02-11-at-2.16.08-AM.png",
+    "faffd7ca2796a560deaac3e0d0e4e19fc51519e231f771e818f34446d8c75940/Screenshot-2023-02-11-at-2.19.52-AM.png",
+    "3d936c7528f5570dd0024a2e99d9764334ce53df677c81180e4e94257558dc6b/Screenshot-2023-02-11-at-2.20.07-AM.png",
+    "2156127a7e4a1d364cb770e62ebbc211b939e13080df7f90e2456546b747978f/Screenshot-2023-02-11-at-2.20.38-AM.png",
+    "92353163f385ee04736430afd837f6ef3fefcbcbc11341ff3741e5b32bec07e0/Screenshot-2023-02-11-at-2.15.15-AM.png",
+  ],
+  bg="#dbb8d8", accent="#c090b8", mlabel="ART DIRECTION",
+  back="art-direction.html", nxt="ad-rdtmt.html",
+),
+
+dict(
+  file="ad-rdtmt.html",
+  title="RDTMT",
+  subtitle="Storyboarding · Creative Direction",
+  body=[],
+  imgs=[
+    "6eae18ce4259bf8b29bca3ee844ebd01b54caf5775cf6e9541a79c0a943eab3e/IMG_7338.jpg",
+    "a1b4fb500e98b0778323a49a589ee9ff2f09019726ce2c15764ef9082cb50aec/IMG_7337.jpg",
+    "2911cdb48233afe329f35ac3d248023b79f6364a37f51e5a7e26197b3b2848d6/IMG_7339.jpg",
+  ],
+  bg="#dbb8d8", accent="#c090b8", mlabel="ART DIRECTION",
+  back="art-direction.html", nxt="ad-sugar.html",
+),
+
+dict(
+  file="ad-sugar.html",
+  title="Sugar Cosmetics",
+  subtitle="Creative Direction of NFT Project",
+  body=[],
+  imgs=[
+    "0c10ebe9e2aca8b8b7bffe7f20fa6dfa42471a6496740fc46e0bc6d13db8ad84/WhatsApp-Image-2022-05-31-at-1.24.36-AM-1.jpeg",
+    "34211550775ce3d3caa5dc2b17c1474e1ec80dc0b642b3e54dd4ee1c7e11c271/WhatsApp-Image-2022-05-31-at-1.24.37-AM.jpeg",
+    "dc24a6b381e136c333de5e4f3f5e50e522ddcc781a4c9a6423d14badd01b67cb/WhatsApp-Image-2022-06-14-at-7.44.59-PM.jpeg",
+    "c08a31b98557a3210a1eaaa79fd95b812c7128ca693d50657f4660048b3447e1/WhatsApp-Image-2022-06-14-at-7.44.58-PM.jpeg",
+    "edfe728c76aeac14476f5324193be890c37d6e3879bddb8832b3878cca6154e3/WhatsApp-Image-2022-06-17-at-12.13.04-PM.jpeg",
+    "2a7f9a7a1b3df4cf4a9b594f548016d7cfae17f31a2982bfc2dda86c01202901/WhatsApp-Image-2022-06-17-at-12.13.17-PM-1.jpeg",
+    "c593d23935af022d92129b5e4921481f8234a436b9cba22be864aee63518c1f6/WhatsApp-Image-2022-06-17-at-12.13.39-PM.jpeg",
+    "f0954343bcddf4b211d9e9559862138cf1fa41afbd907e78ec76decac16d1062/WhatsApp-Image-2022-06-14-at-7.42.36-PM.jpeg",
+    "fe9eecb15827176eb6fb6903bbd05c5e26800455a8b9c3f55bfd32d67ee536e7/WhatsApp-Image-2022-06-15-at-2.01.28-PM.jpeg",
+    "bdf3f1621b3a7f66d6a36f7ac3c47140a055df36e0dae8887bd0b078f2673c69/museum_3.png",
+    "718ad4215d36e7a15299189c11359121987b398dada309d9d48a2a89f671fb64/museum.png",
+    "7a04dab1ad42394bfbdaa9a0da034cb1361c466bbd00ca2a30712d7108847d2f/museum_5.png",
+    "59b26f69615ef4b5c36c4f82afbcda947b2b4184d8b6e0456e28022ee7dea4b2/WhatsApp-Image-2022-06-17-at-12.13.17-PM.jpeg",
+  ],
+  bg="#dbb8d8", accent="#c090b8", mlabel="ART DIRECTION",
+  back="art-direction.html", nxt="ad-tyson.html",
+),
+
+dict(
+  file="ad-tyson.html",
+  title="Tyson Album Launch",
+  subtitle="Conceptualisation &amp; Creative Direction",
+  body=[],
+  imgs=[
+    "7c113c8c0d8424ea5f71c0f7a36bd7e96bfecfe554ff70b9062dcbda21ac2133/Asset-4.png",
+    "515bd7d9e10145f37867f45cfa02679c764fd4475ba400f1a89b4e50a12f342f/storyboard-tyson-01.png",
+    "e3670a2938938b336a7dd0b168bb59534cb0093fe84eda313702d757422e1463/storyboard-tyson-03.png",
+    "a82b5116ee91954479ad3383951eeb800740147d8b98d72f6520c35485dea493/Cherry-Logo-06.png",
+    "e83978fcea7858afe2ed66e2ad46e607e01dac1762f05e707b34aaaf1a7823df/Asset-2.png",
+    "d3b14587ba7c84a14a243bd93b47d1e2eb6e73cd1b21253a2f40e8c6c50da76c/Zine9.jpg",
+    "b8bf6e04eb60b242afb2d7321baa624ebbda98fc9f6ddcd872e758026ecd08f0/Zine4.jpg",
+    "8eb0a7c9f9bf6cf13c6460cf902441fb9ce7b371ab6a60482761e83c7881ab85/Zine7.jpg",
+    "3224bab3a6a94713a9a5595ccdf9581c363154664f5b4ba2fd7c00122c077ab2/IMG_7230.jpg",
+    "431e3f5309d89abcbdaa2b200851324cc5a120ebc8f7531654aa4fea53f4c89b/IMG_8457.jpg",
+    "088db398c765941d96b8fe1a77a9bea9544a3f9c62e14cd6ec350e15cd150e9e/IMG_9501.jpg",
+    "3b096e4bc7b0e303b5dd1f36be3732964cc923f4caf664dcd73ef59e9e2b0556/press-3.png",
+    "55759e568d27d2c0c41fd290cd085d57c2886e86478ecd6b47962d93d09f1f55/poster-2.jpg",
+    "68854d3830be83a06c5351f4d53549bbc9a2e8809f552780dae15b842d103da4/Zine3.jpg",
+    "fdd281450a6064ef694f0d3f0730f649ca010468cb338228f7ac7600f2533a70/Zine2.jpg",
+    "9d9a888b16e189cc54544d2884cc3cce34f38ad0470411a5da383084d370ba61/Zine6.jpg",
+    "d436d71c867cc9f03f00f44ce4f0c159c4194e6c77e6d4b493f1b3ea4d8d8834/Zine1.jpg",
+    "c32e4fae0442b14581bfb57bac079ac47157ea6549613808ffd7e408a80b481a/IMG_9299-min.jpg",
+    "9f31fb0e01f00e81534031ae39ae49d37cc90c36c959577e621d29e4e8bd6399/IMG_0086-min.jpg",
+    "060728fa6ec0b19da94c9158b1b9fa9bfecb1306de71e71093089e066b79e732/Zine5.jpg",
+    "5212d43d94648dec8c1b063cddf89cd65eb404b8519fe16a09a07608cedfb3b8/DigitalZine.jpg",
+    "8453209074a5242cbbb251c8dd129ffba20db685ab298f20d6650d7a97b92997/sticker-3.png",
+    "420263703443648eb005cbe077ab59a02484be5dc4c88017841a9e633b511f00/sticker-2.png",
+    "b8ad178ce75a92674b5c069df73f35c4d5ed3e9b0dd038f81995f66f442f0b0a/Merch-1.jpg",
+    "496141e83c1915554c9ed2c9e54e98e58e5c0c4d7278ecd22aedbd3fb20dc9bc/Cherry-logo.png",
+    "a69a9e105a2654f2a709bef325fea263e5a13aeef36b40ecfe283a863a21ad62/hoodie2.png",
+    "aeb8133738522028953bb5addea3996c838a96abec7b3b8ed7b5240818652a85/DigitalMerch.jpg",
+    "a6cab60f49309e03ed33fc4d6ce264f858c5650baeb7f9d9101c31bd6f340595/Capture1.JPG",
+    "c3ead5079f41fca4e3c2515f5b520558f338857e24c913ece24c7e78bf70c72d/merch-2.jpg",
+    "2e6b5ceba04ce2893dc166d343e2797b85137d44c3a57cec6fe0cc15394ad215/FINAL-album-cover.jpg",
+    "9617c11168f4bc7d3de8a725ea6c9958a5612dbcd611d6485c81cf63f657ce6b/TysonWebsite.png",
+    "636ecaf2647c77aa8466f409e9c9595de6bef0a9c0f8a757755f3ae06e14fd10/cereja-1.png",
+    "26b0031bc021c732dbc02eef6153fa2f0e31b04a8723cd4582b54d5e7950b53e/AccessPass.jpg",
+    "1b66096e360ab371586cef37c8f7f8a5f7dbdb25b758d24cbc6f76d6ce9a7894/ID-Card-PSD-Mockup.png",
+    "c30153a9f59d23c10bae5c23a5cc0b2513550bf5a958b03b0e0b2f2eef6d1d5c/DigitalMerch2.jpg",
+    "00e59280c29b762c080ff02093d56c5b8a149310f111d1737f44ce555e209daf/access-pass-3d.png",
+    "67a1f0a69730f25222ac9e4a0ae0aff88e110c00e25e009112b6961e93cc7954/sticker-2.png",
+    "8c9c264eb939a4998944499c35585866b353ddd81044af9194a845cafd8cfe2c/physical-album.png",
+    "1d9188e978552e497d989628766c840189544ae2aa4b7d75a0f0ef211ab8f3cc/DigitalMerch3.jpg",
+    "381463a19fc9b2aa8b1b1130037066603a7b3c42dce83579afdaa9e21ff94aa8/AvatarUpdated1.png",
+  ],
+  bg="#dbb8d8", accent="#c090b8", mlabel="ART DIRECTION",
+  back="art-direction.html", nxt="ad-future-synergies.html",
+),
+
+dict(
+  file="ad-future-synergies.html",
+  title="Future Synergies",
+  subtitle="Final Major Project – UAL",
+  body=[],
+  imgs=[
+    "f5bcad8d1ebb1dcd2273cb8a9b2c5833b599ccfa6c64115c679b2b5d3a4d22b0/Screenshot-2023-02-11-at-1.28.21-AM.png",
+    "d0402f2dd6d36a7beaae272ee8e245dd90e80dbe7be44a9d06f1d2bf6a84cc0b/IMG_5412.JPEG",
+    "fc7c3f65e5780175dc61866a506cecde8ccbf886324cec6a805ee21a165a00ee/IMG_5469.JPEG",
+    "5d88595c40ecdbbe745429da2ece2f16896d4dfad093197f2bdac000f207a56d/IMG_5454.JPEG",
+    "4fee1d58bf668744f97c1a47d5bc7ed91ea8f2ea06bdd08dc3787fc95bb040ca/Prototype-Experiment2.png",
+    "2a63a81f9871c97c0d0297c02f45f95fef1e7af9280609ced77014c299e9318f/5.png",
+    "87bbfe8b2d330fb0147356f4e8604c7bdbd632433c79a03c05584332bf1677d3/Video-mirror.png",
+    "27606beac3c1cb0dc72d1cb205d95f2c95acc7ac2f517d581508663605d6b621/3.png",
+    "85cb60ada571292e3907f0f253e3e4e6ba0507a3e3825e1e6893ab3c9f67b93f/5a.png",
+    "d38910f62b7787c5be96829cb7f7cd6f837e402c476b41723954514b97c149a1/3a.png",
+    "6b44194813488bafd7194161899752e06aed1b618dce28ed92e9f5f6eabc583f/PostcardOption1.png",
+    "eb9bb614982533ded47a2d271a4b7ff38480d5d6e6bdedc2f68977077d0381fc/weight1a.png",
+    "3b1963e448817804ab59013c0bd4dae2283f24d7210d1f6f66f5f9614989f4b3/VaishnaviPostcardOption-2.png",
+    "9f69b7b97e78d6639bbfafc20331db431547336b7d076c2e97be4d737db3448c/Prototype-Experiment4.png",
+    "ca912ba867885f00af8a6252c70e4e2a26c1283106679bda5504cb178d386ce9/VaishnaviPostcardOption-2-copy.png",
+    "e548ae4c43bbda073f671eb1713637d314e8248c03068afe55358ee45d223904/Prototype-Experiment5.png",
+    "3de64787dd20f8b8e6d65ca2bcf9f91c6c266db0cfd58211a75ba31de46dfe4d/download-2-copy.png",
+    "37175350847c5a5898abeb79ff37d92ba587b1d41ba749e0691a129dd9bac1c6/download-2.png",
+    "6e67f5a26fc8c8fe818006a1bfd16aaa47b046863a232d0b05da99d7b84d8019/Prototype-Experiment6.png",
+    "74f5e50f09412aff444716530c3c01f9049b40152d3ae2aa7ab24dc8f6f5e866/download-1-copy.png",
+    "4823ec63aebd8d01e5debf3d43d21386d7362b09a19826b06f4c5a9b7774c8fa/Gardenoflight2.png",
+    "cc4064f990b058d5d487840d612851d2ea058153ce44e8bc0dcad7f473868424/GardenOfLight.png",
+    "c692eb26a4582a36fdb8e86da99f2d1ecb24db3c661d9051abb1b7378dae9d9a/Roomtobreathe1.png",
+    "ed45c695513806e23da35e7eac5775bb93cb682bc86df5934c1c9c15d4662f30/Alvie.png",
+    "e3cb54860103f2405e16ed7242b7a705cd71d354cbd27517de9643f6bdb8c760/Screen-Shot-2022-11-25-at-1.10.27-am.png",
+    "481f94d01fda5f50420ada761e4b591c1c26b26be46276be3613601d6b95aee7/tundranomad.jpg",
+    "76617b9d81e0f3d17a4b846a720d7e110db5b4ca758aaaf00a3efeef55a686d1/Refik-AnadolBosphorus.jpg",
+    "a5b7f65450feefb8526000b0945401a5b07371339e38cc5e76a42b641507ce6f/MarinaAbromic_TheArtistIsPresent.jpg",
+    "e83fbcb1b5328a05ec98292915da9cb361db73ac0db301cb58abbe6a2b690a8e/IMG_5442.JPEG",
+    "829d2b66351143fbb2b8861c3cec50db2e8f9257babc41db1c003139e8b99f21/IMG_5453.JPEG",
+    "d1a66654f94482503833904acef8a6d9866541f88b577707c01dfbdd3d09406d/IMG_5383.JPEG",
+    "9446dde9e11a4e61955ec0fe185bc64ae57c3e2600209872318aea5a93773ac4/IMG_5396.JPG",
+    "7f781abeb9ade2c78a4ed5668edc48cca3224bad5b2ed55cc958e60c6284783d/IMG_5403.JPG",
+    "b43d46c995c708c866b0af29e69d0306a96f1d785ed5e2282b2fe642de69b40e/IMG_5422.JPEG",
+    "fc0d0b0de1ba08c7270f2dab297c14fbf7bfecf6835583eaf981ada86b5c3229/IMG_5398.JPEG",
+    "a90996df885c2515f133aa91c62c5203de65dea480925a718827aa0bd82f945b/IMG_5428.JPEG",
+    "8b3d4d29afdf1233b801c2ae87401888cb197a0c1b1de870ff2477fa84765958/IMG_5484.JPEG",
+  ],
+  bg="#dbb8d8", accent="#c090b8", mlabel="ART DIRECTION",
+  back="art-direction.html", nxt="ad-retrofuturism.html",
+),
+
+dict(
+  file="ad-retrofuturism.html",
+  title="Retrofuturism",
+  subtitle="Scripting &amp; Set Planning",
+  body=[],
+  imgs=[
+    "cbef7c3a21d720d2aea2dcc6fb7bc23a3ac09681c118fbc768a78c20de2c5c79/Screen-Shot-2022-02-11-at-8.30.02-AM.png",
+    "9735fda31b2951ced6664d6d12f032aeb2995c614863cfa5edec3a3c8bba32f6/Screen-Shot-2022-02-11-at-8.31.12-AM.png",
+    "f906600a7a13091f6adee774e1663370d19d7ad653876b5bfc96a79093700972/Screen-Shot-2022-02-11-at-7.56.02-AM.png",
+    "23c8d51bea3f951283e4f187221ea9075029e0384470004a3ddc67ef4046e87d/PHOTO-2021-11-02-21-39-10.jpg",
+    "394207e9e72ede9ab30a591ab5295d991e80e585d01e3066aa0abfc5bd5196d9/PHOTO-2021-11-02-21-02-48-3.jpg",
+    "5a1bf231b27e312e9bbbe0db34660e8eb2a68aa24bb76f3b17383b7750a2c448/PHOTO-2021-11-03-20-03-00.jpg",
+    "396c1bf26bc2c1ab89ed96e704899773f4358eaad6d84f9bcf2d561e891c1848/PHOTO-2021-11-03-14-02-09.jpg",
+    "b4dbf3e2abedf3abb371bf1ee2141fb6905aecde6c0e7d33c886c8087aa112c6/PHOTO-2021-11-03-21-06-22.jpg",
+    "9f153370614d14c3e1ee4437896e331c32f4e54ff01e8fac7f5c1a891ecaad1e/PHOTO-2021-11-03-20-03-01.jpg",
+    "6258d28b4c6a0dd544ee3c1c46f6e92ce05a889c99d7552e71b52673277d754e/PHOTO-2021-11-02-19-48-47.jpg",
+    "33d9f7f4123dbd41a1fcdf6a8590668dd130bdf2b2efc4ae2ac33891a73bf567/Screen-Shot-2022-02-11-at-8.58.04-AM.png",
+    "5173e34361ecaf4eb7ff3fc319bb647b6245c0ed83475959346488dcc2a2d53b/PHOTO-2021-11-03-20-03-01-4.jpg",
+    "787bb4b310da1b2f5b272c1c148a57404d2ce66abba6bfaff891710296be1b90/PHOTO-2021-11-03-20-03-01-2.jpg",
+    "83cebfe47d032785dd6cc821479e718c3b739aa5b65f46a1f496195c048a2c64/PHOTO-2021-11-02-21-02-48-2.jpg",
+  ],
+  bg="#dbb8d8", accent="#c090b8", mlabel="ART DIRECTION",
+  back="art-direction.html", nxt="ad-book-cover-design.html",
+),
+
+dict(
+  file="ad-book-cover-design.html",
+  title="Library of Babel – Artistic Interpretation",
+  subtitle="Book Design &amp; Creative Coding",
+  body=[],
+  imgs=[
+    "ea100f4be640430ecf8e2d68d28ac5a47669ccfde0ace9d810b593afc20378f2/Screen-Shot-2021-11-15-at-3.27.41-AM.png",
+    "db411c1e38d0649d88316d8c3b431bc7502909c7fed8ff6f189a72c20ea0b520/FractalWorldsActual-01.png",
+    "b76b529d351d31a79ba0c2fb58972dd2b7ec2f75fdb4edcd993811396fc99d18/Screen-Shot-2021-11-15-at-3.28.14-AM.png",
+    "aae30ac5e3077cc8517d3124b95160e7513a7abdb84b1d18ddde534256adb46b/Screen-Shot-2021-11-15-at-3.28.30-AM.png",
+    "e3573c36a99cc8b490723eafa73133c924790edc064998df9d800b5d7d92c258/Screen-Shot-2021-11-15-at-3.28.38-AM.png",
+    "d07cec88a296debb8d2ab44d2f5fb07a516c9a7b96a0941b0e39f501d693ea98/Screen-Shot-2021-11-15-at-3.28.51-AM.png",
+    "b0709de398218124c6a4e1104c8422f6645c2c9fb8ce3b75e7093902bb5271e0/Screen-Shot-2021-11-15-at-3.29.08-AM.png",
+    "f0a7355f09fc433161de0bafbf843b20438c26537bd71b3b68d98c02b4fdaf1a/Screen-Shot-2021-11-15-at-3.29.20-AM.png",
+    "d55e9430da99eddde004cb58eb685f860fb4c40ae9de8bfd304487cba9026410/Screen-Shot-2021-11-15-at-3.29.36-AM.png",
+  ],
+  bg="#dbb8d8", accent="#c090b8", mlabel="ART DIRECTION",
+  back="art-direction.html", nxt="ad-scanned-visuals.html",
+),
+
+dict(
+  file="ad-scanned-visuals.html",
+  title="nkmn",
+  subtitle="Scanned Visuals",
+  body=[],
+  imgs=[
+    "77c208d1fa96988663bbeccfe9b28651113fb531331f2c6e172561cb10d46a7c/img20220505_11584229.jpg",
+    "ccd11308c5f25a05c99c26be946b5731b1b83b2317240194a879b4a226ae07b0/img20220505_11570688.jpg",
+    "25a4ab7332c917501168ca276a10769bf2427b73391290da48d3e34f6f58a350/img20220505_12005058.jpg",
+    "cd2b7b769652101db5ff21c31c48e83ebe4e9a97b574941ca079fe7a10097ec6/img20220505_12034794.jpg",
+    "c3259a13730b83b3fe6b20d381d38f92240f4d4cc21b2a8612a5c6bc6182a125/img20220505_12224765.jpg",
+    "4a9a9104ab79a1b018b4f795545358dc0dcb1485c270be2b863928fee355ff0c/img20220505_12031224.jpg",
+    "2cf015f671c23797d048ea79e68a4a551641e5f4e093c7db004ca084257cc5c1/img20220505_12353532.jpg",
+    "8f11840534ae5dfebbcb275befc3c2520d0eab3a0f12693de7c6ff8e482b148f/img20220505_12295354.jpg",
+    "e92a70b67855ea80493064ce4eeb7fc7876bc5a9a178b7ccb73745a82b56c2ed/img20220505_12081104.jpg",
+    "cc0ad7e833cd514d6418f802d7cfe062bd48c8bdcd85e28b708323b940bdfc89/img20220505_12211801.jpg",
+    "c004e4d55f85c32275c9ea8e79901a89fa7a1d47dda1afe43596ad71a2d69c59/img20220505_12102544.jpg",
+    "fc97fde8f0c461561fb5d767d8a89556c916c5d0198e7bf9d05f79f32c6af70b/DALLE-2022-10-26-21.08.12.png",
+  ],
+  bg="#dbb8d8", accent="#c090b8", mlabel="ART DIRECTION",
+  back="art-direction.html", nxt="ad-ai-visuals.html",
+),
+
+dict(
+  file="ad-ai-visuals.html",
+  title="AI Visuals",
+  subtitle="Conceptualising with AI",
+  body=[],
+  imgs=[
+    "6cc695d86e1d0206a37c035e06a6623258758cb3a64cd0fb316be597a3ef3c09/DALLE-2022-10-26-21.08.17.png",
+    "87fd480a0967613dfe74be469434f41c1d5894186d263568b781a1c35391e374/DALLE-2022-10-26-21.08.03.png",
+    "f20c445e7a61d899e27c8d49188cc7bf319efd5d7469ef804ff69b2459c07d1e/DALLE-2022-10-26-21.08.22.png",
+    "56e225dc1dbf7a67e1e6f79300ea3ff6b01aebedd3fd91b08f0350df1ef30cd6/vaishnavi_future_of_music_festivals_with_humans_and_technology__da9713f9-2ddf-467b-b3b2-1b079b000de3.png",
+    "d468fedc8eaaef30a97f24a8e0ecba1f98e7d23f69853e046037873d4a157144/DALLE-2022-10-26-20.53.33---minimalistic-thin-to-thick-line-drawing-of-the-third-eye-with-elements-of-the-sun--moon--sea-waves--mountains--black-and-white-canvas--.png",
+    "48a9f97ceeb9510568b9e65ba1fe29a9382a8ac5f57c43b5921d33462d9ccb71/DALLE-2022-09-04-20.48.11---3d-visual-of-a-girl-jumping-the-multiverse--hues-of-blue--pink-and-white--multiple-galaxies--well-defined-face-and-body-structures--bright-sun-in-the-.png",
+    "fa843d649bc425645ffcc7eb75bc79bd591e0207c55bd585fe38dd9f036c4f33/DALLE-2022-09-04-20.38.13---3d-visual-of-a-girl-jumping-the-multiverse--hues-of-blue--pink-and-white--multiple-galaxies--well-defined-face-and-body-structures--bright-sun-in-the-.png",
+    "cb449f840aa7600f95947cf725184a5d24b73034abab984f58a8a71c1122bec0/vaishnavi_future_of_music_festivals_with_humans_and_technology__76b77c42-a147-468a-b577-f789bfc4d8f1.png",
+    "08d4f197a3e70c38b760e3c0fe4ac050326fe2babfaba83815e4a16130e38370/vaishnavi_future_of_music_festivals_with_humans_and_technology__7e2a9c17-3eca-4cf6-a0f5-dfab25394b44.png",
+    "4b5e32aa8e44101f4f504fe6c4568dc6d7c8857103d384e8355ec4988fd0f22c/DALLE-2022-10-26-21.23.41---large-sun-and-moon-overlooking-children-playing-on-earth--stars-in-the-background--vaporwave.png",
+    "601820886363aeca25d90ac2c152c86b062173c755074270aa8be7030daa9ff5/DALLE-2022-10-26-21.23.35---large-sun-and-moon-overlooking-children-playing-on-earth--stars-in-the-background--vaporwave.png",
+    "e4f03a6e240d513d0e2b43cca76962394472047c907a276af8ce3832495d2e35/DALLE-2022-10-26-21.23.14.png",
+    "f4c5f95f3a3d110c4dafd8f93262a101490eeeb4dbca2d923cf5d48e5c107df9/vaishnavi_an_abstract_representation_of_presence_in_relation_to_4004d45d-dea1-4c18-ba19-c14c1e9feb38.png",
+    "9d7ed3e265b63d59172288490b840274027bf8167e1812d8eb67367746116ad8/vaishnavi_an_abstract_representation_of_presence_in_relation_to_b9a1c360-3fdf-4ae2-a44c-cb603828da3c.png",
+  ],
+  bg="#dbb8d8", accent="#c090b8", mlabel="ART DIRECTION",
+  back="art-direction.html", nxt="art-direction.html",
+),
+
+# ═══════════════════════  VISUAL COMMUNICATION  ═══════════════════════
+
+dict(
+  file="vc-mesh.html",
+  title="HyperMesh Innovations",
+  subtitle="Branding, Conceptualising and Design",
+  body=[],
+  imgs=[
+    "a0be7122313fa965b241d4ecc1459980c0dbfa395848e3f00cb41b4ec20da7d7/meshfinal1-copy-05.png",
+    "5bd8cbbd4f19f19ed262f761872cccbdf6ca29f6fc35e1ddc6a32cc3c0abe1a9/BrandingABtesPack-01.png",
+    "ac0663ad5812d0950433549ba6debbff182bf0aac139cec5fb39f1476f8e33bb/MeshScreenSaver-05.png",
+    "32b554c889341be8e7d70188231719886e5fe5da8990b2fc95886604bc0cbc45/Artboard-6-copy-2.jpg",
+    "989aa7dad3db04391f7d7acd612e7ae926b71c166c58950c7ddfb50d6d5838d2/WhatsApp-Image-2022-02-01-at-6.50.27-PM-1.jpeg",
+    "277adeb14e919a22ce1c35d9e033bd669a22f69e67b3964a1959b7cb16d1d066/BrandingABtesPack-02.png",
+    "b32e7fb5752e6bd272959b6243bd72647e419614a8ae4f8fa293049967f17c9e/MeshScreenSaver-06.png",
+    "e995586e7834a8337b3115eeca7b990f6407d76e08157a80fa3d956660fe4b67/WhatsApp-Image-2022-02-01-at-6.50.27-PM.jpeg",
+    "ad5a61a9db6b6059d656f1d7724751b6086e52649cc6124fbb6a802f105fd336/Land1.jpg",
+    "cfaa8f690f47510721935946bcc36d055d66935c594b4c9eda3a199fcef1eda0/Tunnel1.jpg",
+    "996c2a0d62b2e19785b5fdd37626769ac9d039a8501b198db291e3d401afda24/Asteroid-1.jpg",
+  ],
+  bg="#b8a0cc", accent="#aadd44", mlabel="VISUAL COMMUNICATION",
+  back="visual-communication.html", nxt="vc-legit.html",
+),
+
+dict(
+  file="vc-legit.html",
+  title="Legit Talent Agency",
+  subtitle="Branding and Concepts",
+  body=[],
+  imgs=[
+    "16c3faf15760b41769f254a95e45fe1b5fad84b41cb5474ad5dbb165fea81015/LegitMotif.png",
+    "6185acb7219db65ff6992f69da4286c33baffdfad94d379ffad43f593b193afc/1x1-InstaLegitSymbols.png",
+    "b3d7aee94770eb98e7f6e4b1fd63bfc3934bd97a4802f21bafa122cc37c74c5a/Slice-2.png",
+    "bd1b3ff8e1ac20aed4cadfceae095daeb6afdec67c1239f9925b3f9b95b1b1c1/Slice-8.png",
+    "cc1b5fb1c2f2336c6d4c9657b216263774fe631c40a4875b03a2ee7049abb371/Screen-Shot-2021-12-12-at-9.04.11-PM.png",
+    "b0e5bd45a0062246d7af1bfceae74ea123246032c2969537a8a8b0013da6042f/Layout.png",
+    "5623676b9947a609c28d9c7687cf9e0d70dd6d6cdd39c1fb3e675d387f416878/Legit_LandingPage.png",
+  ],
+  bg="#b8a0cc", accent="#aadd44", mlabel="VISUAL COMMUNICATION",
+  back="visual-communication.html", nxt="vc-qorner.html",
+),
+
+dict(
+  file="vc-qorner.html",
+  title="Qorner – Product Marketing Assets",
+  subtitle="Concepts and Storyboarding",
+  body=[],
+  imgs=[
+    "70b254c9a75fbb72d3ef690b5eb44e8acdf8e22980021c7a716778271e61952a/IMG_7313.PNG",
+    "339ffc2f10e84e791ddbc22a2330c1c79e4d7229b70d872ae94e720ca417313f/IMG_7310.PNG",
+  ],
+  bg="#b8a0cc", accent="#aadd44", mlabel="VISUAL COMMUNICATION",
+  back="visual-communication.html", nxt="vc-sort.html",
+),
+
+dict(
+  file="vc-sort.html",
+  title="Sort – Product Marketing Assets",
+  subtitle="Concepts · Storyboarding · SORT X IFP Social Media Campaign",
+  body=[],
+  imgs=[
+    "26aa97f5059740587be399ee2c08520c70103717dee193425e5608d9ed93435a/Screenshot-2023-02-11-at-2.36.38-AM.png",
+    "18252050fdce4caebda01ad8e2116ecefb0c629af60c92583032ea3e4fdef709/Asset-8.png",
+    "6164bf9e898429cd7a97df2143efbc35d29e08ac16a36dae961fc674bec97b7f/IMG_7299.PNG",
+    "fe8dd5fb5b664b9de4a37ccd6fc56d2503a15405d7c4b9c47993a49d367f6c39/Asset-5-2.png",
+    "96bd5fce6e3f6489621f1beb6ebc06c6382f90b3a75039b834d775d29261a608/IMG_7298.PNG",
+    "1764012ab72a11a7d414ea102efbd3370bdc48554b10e3cb99b35917bad0b4e0/Story-8.png",
+  ],
+  bg="#b8a0cc", accent="#aadd44", mlabel="VISUAL COMMUNICATION",
+  back="visual-communication.html", nxt="visual-communication.html",
+),
+
+]  # end PAGES
+
+# ── generate ──────────────────────────────────────────────────────────────────
+
+os.makedirs(OUT, exist_ok=True)
+for p in PAGES:
+    html = page_html(
+        title=p["title"], subtitle=p["subtitle"], body=p["body"],
+        imgs=p["imgs"], bg=p["bg"], accent=p["accent"],
+        mlabel=p["mlabel"], back=p["back"], nxt=p["nxt"],
+    )
+    path = OUT + p["file"]
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(html)
+    print(f"  ✓  {p['file']}")
+
+print(f"\nDone — {len(PAGES)} pages written to {OUT}")
